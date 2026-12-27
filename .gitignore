@@ -4,4 +4,11 @@ preview/
 Demo/
 data/
 .env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.pem
+*.key
 *.log
