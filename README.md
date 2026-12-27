@@ -1,62 +1,118 @@
-# FixNearby · CS412
+# FixNearby
 
-Sarajevo için yerel hizmet pazarı. Evinde onarım gereken biri fiyatları ve doğrulanmış iş yorumlarını karşılaştırır. Bağımsız ustalar ilan satın almadan müşteriye ulaşır. Arayüz İngilizce, fiyatlar Bosna-Hersek konvertibl markı (KM) cinsindedir. Demo kişileri, fotoğrafları ve geçmiş işlemleri kurgusaldır.
+**CS412 Web Application Development | International University of Sarajevo | Fall 2026**
 
-## Çalıştırma
+FixNearby is a location-based service marketplace for Sarajevo, Bosnia and Herzegovina. It connects households with nearby independent professionals, helps customers compare prices and verified reviews, and gives local tradespeople a way to find customers without paying for advertisements.
 
-1. ZIP dosyasını tamamen çıkar. Windows'ta Node.js 24 veya daha yeni bir sürüm yüklüyse **Baslat.cmd** dosyasına çift tıkla. Komut penceresini açık tut. Sayfa otomatik açılmazsa [yerel uygulamaya git](http://127.0.0.1:3080). Durdurmak için Ctrl+C kullan.
-2. Node yoksa **FixNearby.html** dosyasını Chrome veya Edge ile aç. Bu sürüm aynı tarayıcıda çalışır. Tarayıcının yerel depolama alanı açık olmalı. Özel bilgileri, gerçek parolanı veya kişisel fotoğraflarını kullanma.
-3. Sağ üstten **Log in** seç. **Explore the demo** altında bir role tıkla. Sonra sağ üstteki hesap simgesinden **Switch demo role** seçerek diğer hesaba geçebilirsin. Mobilde menü simgesini kullan.
+The application is written in English and prices are displayed in Bosnian convertible marks (KM). All demonstration accounts, profiles, photos, prices and reviews are fictional.
 
-| Rol | E-posta |
+## Features
+
+- Customer, professional and administrator accounts with role-based access control.
+- Ten service categories, location-based search, map views, filters and professional recommendations.
+- Professional profiles with portfolios, availability, service areas and verified reviews.
+- Service requests, photo attachments, quotations, booking management and cancellation.
+- Private messaging, notifications, professional applications and administrative moderation.
+- Persistent local SQLite storage and optional Supabase integration.
+
+## Technology Stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | React, TypeScript, Tailwind CSS, React Router and Vite |
+| Backend | Node.js and Express REST API |
+| Database | SQLite (local demo), PostgreSQL via Supabase (optional) |
+| Authentication | Server-side sessions, scrypt password hashing, optional Supabase Auth |
+| Maps | Leaflet, OpenStreetMap and Nominatim |
+| Testing | Node.js test runner |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 24 or newer, with npm.
+- Git, or a downloaded copy of the repository.
+
+Open a terminal in the project directory containing `package.json` and run:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [http://127.0.0.1:3080](http://127.0.0.1:3080) in your browser. Press Ctrl+C in the terminal to stop the server. On Windows, use `npm.cmd` instead of `npm` if PowerShell blocks the npm script. The local database is created automatically; no Supabase account or API keys are required.
+
+### Standalone Demonstration
+
+The `FixNearby.html` file can also be opened directly in Chrome or Edge for a browser-only demonstration. It stores its data in browser storage, independently of the server-based application. It does not provide server-side authentication or security and must not be used with real personal data.
+
+If a packaged desktop demo is available, `Baslat.cmd` launches its local server. For development and source-code changes, use the npm commands above.
+
+### Demo Accounts
+
+Select **Log in** and choose a role, or enter one of the following demonstration accounts. All three use the demo password `Nearby2026!`.
+
+| Role | Email |
 | --- | --- |
 | Customer | customer@fixnearby.test |
 | Professional | pro@fixnearby.test |
 | Administrator | admin@fixnearby.test |
 
-Üç örnek hesabın parolası `Nearby2026!`. Demo dışında bu hesaplar oluşturulmaz.
+Use the account menu to switch between demonstration roles. These accounts are for local classroom use only and are not created in live Supabase mode.
 
-**Veriler ayrı tutulur.** HTML sürümü tarayıcıda, hazır sunucu sürümü Demo/data/fixnearby.sqlite içinde, kaynak koddan açılan uygulama FixNearby/data/fixnearby.sqlite içinde saklar. Bir sunum boyunca aynı sürümü kullan. Örnek randevular ilk açılıştan bir ve iki gün sonrası içindir. Tarihleri geçmişse Post a job ile yeni talep aç. Hazır demoyu sıfırdan denemek için arşivi boş bir klasöre çıkar.
+## Example User Workflow
 
-## Kaynak kodla çalışma
+1. A customer searches for a service or posts a service request with a location, preferred time and description.
+2. Available professionals receive the request and can send quotations with their proposed price and scope of work.
+3. The customer compares quotations and accepts one, creating a booking.
+4. The selected professional starts and completes the job.
+5. The customer can leave a verified review after completion. An administrator can manage applications, categories and reported content.
 
-Kaynak kodlar ve hazır demo aynı klasördedir. Terminalde Baslat.cmd ile package.json bulunan FixNearby klasörüne gir. Node 24+ ve ilk kurulumda npm paketlerine erişim gerekir.
+## Project Structure
 
-```powershell
-npm.cmd ci
-npm.cmd run dev
+| Path | Responsibility |
+| --- | --- |
+| `src/` | React components, routes, forms, dashboards and map interface |
+| `server/` | Express API, session management and database adapters |
+| `shared/` | TypeScript data models, demo data, matching and business rules |
+| `supabase/schema.sql` | PostgreSQL schema, database functions and storage policies |
+| `public/images/` | Fictional profile and portfolio images |
+| `tests/` | Automated API, business-logic, database-adapter and UI tests |
+| `scripts/` | Build and standalone-demo packaging utilities |
+
+## Architecture and Security
+
+The frontend sends JSON requests to the Express API. The backend validates sessions, permissions, input data and booking status transitions before persisting changes. Professional matching considers service category, location, availability and rating. Reviews are restricted to customers with completed jobs, and bookings are checked for scheduling conflicts.
+
+The local mode stores data in SQLite and hashes passwords using scrypt with separate salts. The cloud mode uses Supabase Auth, PostgreSQL and Storage; server-side credentials remain on the backend. Session identifiers are stored in HttpOnly cookies. The active application refreshes relevant data periodically.
+
+## Testing and Production Build
+
+```sh
+npm test
+npm run build
+npm start
 ```
 
-[127.0.0.1:3080](http://127.0.0.1:3080) adresini aç. Değişiklikten sonra sayfayı yenile. Sunucu dosyalarını değiştirince komutu yeniden çalıştır. Aynı anda yalnızca tek sunucuyu 3080 portunda çalıştır. Geliştirme sunucusunu durdurduktan sonra aşağıdaki komutlarla test ve derleme yapabilirsin.
+Stop the development server before starting the production build because both use port 3080 by default. Tests cover service-request workflows, authorization, reviews, persistence, mocked Supabase responses and React rendering. The standalone HTML demo can be rebuilt with `npm run standalone`.
 
-```powershell
-npm.cmd test
-npm.cmd run build
-npm.cmd start
-```
+## Optional Supabase Setup
 
-macOS ve Linux'ta npm.cmd yerine npm kullan. Kaynaktaki index.html Vite giriş noktasıdır. Diskten açılabilecek tek dosyayı yeniden oluşturmak için `npm.cmd run standalone` çalıştır. Üst klasördeki FixNearby.html yeniden yazılır. Baslat.cmd Demo klasöründeki önceden derlenmiş sürümü çalıştırır. Değişikliklerini doğrudan denemek için geliştirme sunucusunu kullan. Paketleme betiği `node scripts/bundle.js` derlemeden sonra bulunduğun proje altında Demo klasörü üretir.
+1. Create a Supabase project and execute `supabase/schema.sql` in the SQL Editor.
+2. Enable email authentication, configure the application URL and create a confirmed administrator account.
+3. Copy `.env.example` to `.env` and set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and `ADMIN_USER_ID` (the confirmed administrator UUID).
+4. Run `npm run build` followed by `npm start`. Confirm that the server is running in Supabase mode.
 
-## Supabase bağlantısı
+Keep `.env` private. Never commit real credentials or expose the service-role key in frontend code. Live Supabase operation requires a configured project and separate integration testing.
 
-1. Yeni ve bu projeye özel bir Supabase projesi aç. SQL Editor'da **supabase/schema.sql** dosyasının tamamını çalıştır. On kategori, sekiz veri tablosu, sürüm tablosu, iki RPC ve özel fixnearby depolama alanı oluşturulur. Canlı veritabanına örnek kullanıcı ve yorum eklenmez.
-2. Authentication bölümünde Email ile girişi aç. Site URL olarak yerel uygulama adresini tanımla. Yönetici olacak kullanıcıyı oluşturup e-postasını doğrula. Authentication > Users ekranından kullanıcı UUID değerini al.
-3. Kaynak klasöründe `Copy-Item .env.example .env` komutuyla yerel ayar dosyasını oluştur. SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY ve ADMIN_USER_ID alanlarını doldur. Son alan yönetici UUID değeridir. Sunucu anahtarı yalnızca Express tarafından okunur. VITE_ ön eki kullanma. .env dosyasını teslim etme veya Git'e gönderme.
-4. `npm.cmd run build` ardından `npm.cmd start` çalıştır. Terminalde Supabase yazdığını kontrol et. Yönetici hesabıyla giriş yap. Ayrı bir kullanıcı kaydet, gerekiyorsa e-postasını doğrula ve Become a pro formunu doldur. Yönetici başvuruyu onaylayınca eşleşme yapılabilir. İki kişiyi aynı anda denemek için ayrı tarayıcı profilleri kullan.
-5. Yerel veriye dönmek için üç Supabase bağlantı alanını boşalt ve sunucuyu yeniden başlat. Kısmi yapılandırmada sunucu yanlış veritabanına yazmamak için durur.
+## Social Responsibility and Limitations
 
-## Veri akışı ve sınırlar
+FixNearby aims to make local services easier to discover, improve price transparency and reduce the visibility barrier for independent tradespeople. The project is a classroom prototype, and its social impact has not been measured with real users.
 
-- React formu bir eylemi JSON olarak Express'e yollar. Sunucu oturum çerezini kontrol eder. shared/actions.ts izinleri ve durum geçişini doğrular. Ardından sunucu sürüm numarası ile kaydeder. GET /api/state yalnızca ilgili hesaba gösterilecek alanları döndürür.
-- Bulut sürümünde Express, Supabase Auth, PostgREST RPC ve Storage servislerini HTTP ile çağırır. Erişim anahtarı sunucu belleğinde kalır. Tarayıcı rastgele bir HttpOnly oturum kimliği alır. SQL tablolarında RLS açıktır. Tarayıcıya doğrudan tablo veya RPC yetkisi verilmez. Dosyalar sunucunun erişim kontrolünden geçer. İletiler messages, bildirimler notices tablosundadır. Aktif sekme beş saniyede bir güncellenir.
-- Yerel Express sürümünde kullanıcı parolaları ayrı tuzlarla scrypt kullanılarak saklanır. Demo hesapları herkesin erişimine açıktır. HTML sürümü sunum içindir ve sunucu güvenliği sağlamaz. Canlı kullanıcılar için bu iki demo modunu yayımlama.
-- Konum seçimi kullanıcı izniyle çalışır. Adres araması Nominatim'e gider. Harita Leaflet ve OpenStreetMap üzerinden yüklenir. İnternet kapalıysa hazır Saraybosna bölgelerini ve numaralı konumları kullan. Mesafeler kuş uçuşudur. Randevular birer saattir. Form cihazın saatini alır ve rezervasyonu Saraybosna saatine çevirir.
-- İş bedeli müşteri ile usta arasında ödenir. Kazanç göstergesi tamamlanmış işlerin kabul edilen fiyat toplamıdır. Sistem ödeme tahsil etmez. Doğrulama rozeti yönetici değerlendirmesini gösterir.
-- Tasarım tek sunuculu ders projesi ölçeğindedir. Bir işlem için sunucu tüm veri kümesini okur. Oturum süresi dolduğunda veya sunucu yeniden başladığında tekrar giriş gerekir. Büyük ölçekli kullanım için sayfalama, kullanıcıya özel sorgular, kalıcı oturumlar, dosya temizliği ve barındırılan harita hizmeti planlanmalıdır. HTTPS arkasında HTTPS_COOKIE=true kullanılmalıdır.
+The app compares quotations and tracks completed-job earnings but does not process payments. Maps and address search depend on third-party services when online; a fallback map is available. Distances are straight-line estimates, not driving distances. Local and standalone demo modes are not intended for production deployment with real customer data.
 
-## Teknik başvuru
+## Credits and References
 
-- [Supabase Auth](https://supabase.com/docs/guides/auth) · [Supabase Storage](https://supabase.com/docs/guides/storage) · [Database functions](https://supabase.com/docs/guides/database/functions)
-- [Leaflet 1.x](https://leafletjs.com/examples-v1/quick-start/) · [OpenStreetMap](https://www.openstreetmap.org/copyright) · [Nominatim kullanım koşulları](https://operations.osmfoundation.org/policies/nominatim/)
-- Arayüz ikonları Lucide. Lisans metinleri paket içindeki Demo/NOTICE.txt dosyasındadır.
-
+- [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Express](https://expressjs.com/) and [Tailwind CSS](https://tailwindcss.com/)
+- [Supabase](https://supabase.com/docs), [Leaflet](https://leafletjs.com/), [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and [Nominatim](https://nominatim.org/)
+- [Lucide](https://lucide.dev/) icons
