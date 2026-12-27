@@ -1,7 +1,5 @@
 # FixNearby
 
-**CS412 Web Application Development | International University of Sarajevo | Fall 2026**
-
 FixNearby is a location-based marketplace that connects customers in Sarajevo with local service professionals. Customers can compare quotations, book services and leave verified reviews, while independent tradespeople gain visibility without paying for advertisements.
 
 ## Features
